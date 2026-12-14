@@ -11,12 +11,19 @@ for missing a deadline.
 
 ## Run
 
-Node 22.18 or later, no dependencies, no network, no files read:
+Node 22.18 or later, no dependencies, no network:
 
 ```sh
 node main.ts          # prints the line, and nothing else
 node main.ts --json   # prints {"line": "..."}
+node main.ts --test   # offline self-test (prints "ok")
 ```
+
+The line is also written as UTF-8 text to `entry.txt` in
+`MAKEFUN_OUTPUT_DIR` when that variable is set, otherwise to
+`/output/entry.txt` (the directory is created if it does not exist) —
+that file is what the judge reads. The `--test` mode checks this
+writing in a temporary folder and needs no network.
 
 ## Why this line
 
